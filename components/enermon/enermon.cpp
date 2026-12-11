@@ -1,6 +1,5 @@
 #include "enermon.h"
 #include <time.h>
-#include <stdio.h>
 
 namespace esphome {
 namespace enermon {
@@ -77,39 +76,6 @@ void Enermon::setup() {
 
   // Load saved energy counters
   load_energy_counters_();
-
-  for (int i = 0; i < 4; ++i) {
-    char name_buf[32];
-    if (!sensor_current_rms[i]) {
-      sensor_current_rms[i] = new esphome::sensor::Sensor();
-      snprintf(name_buf, sizeof(name_buf), "CT%d Current", i);
-      sensor_current_rms[i]->set_name(name_buf);
-    }
-    if (!sensor_power_w[i]) {
-      sensor_power_w[i] = new esphome::sensor::Sensor();
-      snprintf(name_buf, sizeof(name_buf), "CT%d Power", i);
-      sensor_power_w[i]->set_name(name_buf);
-    }
-    if (!sensor_energy_daily_wh[i]) {
-      sensor_energy_daily_wh[i] = new esphome::sensor::Sensor();
-      snprintf(name_buf, sizeof(name_buf), "CT%d Energy Daily", i);
-      sensor_energy_daily_wh[i]->set_name(name_buf);
-    }
-    if (!sensor_energy_weekly_wh[i]) {
-      sensor_energy_weekly_wh[i] = new esphome::sensor::Sensor();
-      snprintf(name_buf, sizeof(name_buf), "CT%d Energy Weekly", i);
-      sensor_energy_weekly_wh[i]->set_name(name_buf);
-    }
-    if (!sensor_energy_monthly_wh[i]) {
-      sensor_energy_monthly_wh[i] = new esphome::sensor::Sensor();
-      snprintf(name_buf, sizeof(name_buf), "CT%d Energy Monthly", i);
-      sensor_energy_monthly_wh[i]->set_name(name_buf);
-    }
-  }
-  if (!sensor_voltage_rms) {
-    sensor_voltage_rms = new esphome::sensor::Sensor();
-    sensor_voltage_rms->set_name("Mains Voltage");
-  }
 
   // Configure EmonLib instances: current per CT, same voltage pin/cal/phase for all
   for (int i = 0; i < 4; ++i) {
