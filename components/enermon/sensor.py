@@ -14,12 +14,6 @@ from esphome.const import (
     UNIT_WATT,
 )
 
-cg.add_library(
-    name="EmonLib",
-    repository="https://github.com/openenergymonitor/EmonLib.git",
-    version=None,
-)
-
 DEPENDENCIES = []
 AUTO_LOAD = ["sensor"]
 
@@ -99,6 +93,13 @@ CONFIG_SCHEMA = cv.Schema(
 
 
 async def to_code(config):
+    # Use the ESP32 fork with 12-bit ADC support and an Arduino manifest.
+    cg.add_library(
+        name="EmonLib-esp32",
+        repository="https://github.com/Savjee/EmonLib-esp32.git"
+        "#31de1c1fc831192249b8b20a670527bd9fea3a7d",
+        version=None,
+    )
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
 
